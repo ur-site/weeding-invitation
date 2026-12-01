@@ -247,7 +247,7 @@ input[type=text],input[type=number],textarea{font:16px "Cormorant Garamond",seri
 @keyframes tapdot{0%,100%{transform:translateY(-10px);opacity:.4}40%{transform:none;opacity:1}55%{transform:scale(.8)}}
 @keyframes tapring{40%{transform:scale(.4);opacity:0}45%{opacity:.9}100%{transform:scale(1.6);opacity:0}}
 #mic,#skip{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font:500 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-#mic{margin-top:4px;padding:0 20px;border:1px solid #d9b46a99;color:var(--gold2);background:#1a0207aa}
+#mic{margin-top:4px;padding:8px 20px;max-width:min(320px,86vw);white-space:normal;text-align:center;line-height:1.5;border:1px solid #d9b46a99;color:var(--gold2);background:#1a0207aa}
 #skip{white-space:nowrap;position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:0 18px;color:#fbf4e6b0;z-index:2}
 #mic:focus-visible,#skip:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 #gate.touched #skip{opacity:0;transition:opacity .6s}
@@ -314,64 +314,6 @@ form label.f small{font-weight:400;color:#8a6a55}
 .vinfo{list-style:none;margin:18px auto 0;padding:0;max-width:340px;text-align:start}
 .vinfo li{display:grid;gap:2px;padding:10px 0;border-top:1px solid #d9b46a33}
 .vinfo li span:last-child{color:#fbf4e6cc;font-style:italic}
-/* ===== dress code: editorial fabric grid ===== */
-.wrap.wide{max-width:760px}
-.dc-title{font:400 clamp(30px,8vw,40px)/1.1 "Cormorant Garamond",serif;color:var(--ivory);margin:0 0 6px;letter-spacing:.02em}
-#dressSec{--fab:#8a0d18}
-.fabrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
-.fab{margin:0;position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;box-shadow:0 18px 40px -12px #000c;background:#1a0207}
-.fab .sw-art{position:absolute;inset:0;width:100%;height:100%;display:block;transition:background-color 1.2s}
-.fab figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 12px;text-align:start;background:linear-gradient(transparent,#0b0103cc);display:grid;gap:2px}
-.fab figcaption em{font:italic 16px "Cormorant Garamond",serif;color:#fbf4e6d0}
-.satin-f .sw-art{background-color:var(--fab);background-image:linear-gradient(115deg,#0000 0%,#fff3 18%,#0000 30%,#0006 46%,#fff4 58%,#0000 70%,#0005 86%,#fff2 100%);background-size:220% 100%;animation:satin-move 9s ease-in-out infinite alternate;transition:background-color 1.2s}
-@keyframes satin-move{to{background-position:100% 0}}
-.velvet-f .sw-art{background-color:var(--fab);background-image:radial-gradient(60% 40% at 30% 30%,#fff2,#0000 70%),radial-gradient(50% 50% at 70% 70%,#0007,#0000 70%),var(--paper);background-size:100% 100%,100% 100%,140px 140px;filter:saturate(1.2);transition:background-color 1.2s}
-.velvet-f .sw-art::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#fff1,#0000 40%,#0005);animation:breathe 6s ease-in-out infinite}
-.pearl-f .sw-art{background:radial-gradient(80% 60% at 50% 40%,#3a0a10,#140103)}
-.palette{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
-.palette button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:6px;min-width:56px}
-.palette i{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #d9b46a88,0 6px 14px #0008;transition:transform .5s cubic-bezier(.3,1.7,.5,1),box-shadow .4s}
-.palette span{font:500 10px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fbf4e6b0}
-.palette button[aria-checked=true] i{transform:scale(1.18);box-shadow:0 0 0 2px var(--gold2),0 0 18px #f6e3a866,0 6px 14px #0008}
-.palette button:focus-visible i{outline:3px solid var(--gold2);outline-offset:4px}
-.pal-name{font:italic 18px "Cormorant Garamond",serif;color:var(--gold2);min-height:1.5em;margin:12px 0 0}
-@media(min-width:700px){.fabrics{grid-template-columns:1.25fr 1fr 1.25fr;grid-template-rows:repeat(2,minmax(0,1fr))}.fab{aspect-ratio:auto;min-height:230px}.fab.satin-f{grid-area:1/1/3/2}.fab.velvet-f{grid-area:1/2/2/3}.fab.sequin-f{grid-area:2/2/3/3}.fab.pearl-f{grid-area:1/3/3/4}}
-/* ===== contact links ===== */
-.wish .clink{color:#8c3a46;font-weight:600;text-decoration:underline;text-decoration-color:#c9a05a;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
-
-/* ===== RSVP v2 ===== */
-.fld{display:grid;gap:5px;border:0;margin:0;padding:0;min-width:0}
-.fld>label,.fld>legend{font-weight:600;color:#5a3a30;padding:0}
-.fld small{font-weight:400;color:#8a6a55}
-select{font:16px "Cormorant Garamond",serif;padding:12px;border:1px solid #c9a86a;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:48px}
-input[type=text],input[type=number],textarea{border-radius:10px}
-[aria-invalid=true]{border-color:#b3261e!important;box-shadow:0 0 0 3px #b3261e22}
-.err{margin:0;min-height:0;font:italic 15px "Cormorant Garamond",serif;color:#b3261e}
-.err:empty{display:none}
-.form-err{text-align:center}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:#5a3a30;cursor:pointer}
-.chk input,.chips input{accent-color:#8c3a46;width:20px;height:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #c9a86a;border-radius:999px;background:#fff;cursor:pointer;transition:.3s}
-.chips label:has(input:checked){background:#fbeee0;border-color:#8c3a46}
-.opts label{border-radius:10px}
-#send .spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid #3a1a0a55;border-top-color:#3a1a0a;animation:spin .8s linear infinite}
-#send.loading{pointer-events:none;opacity:.8}#send.loading .spin{display:inline-block}
-.ticket{padding:28px 24px}
-.t-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{font:500 10.5px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:#e9f3e6;color:#2f5a2a;border:1px solid #9cc49255}
-.badge.no{background:#f6e6e6;color:#8c3a46;border-color:#d9a0a055}.badge.later,.badge.pending{background:#fbf1de;color:#8a5a20;border-color:#d9b46a66}
-.t-name{font-size:clamp(40px,12vw,52px);line-height:1.1;color:#8c3a46;margin:8px 0 0;text-align:start}
-.t-plus{margin:-4px 0 0;font-style:italic;color:#6d5048;text-align:start;min-height:1em}
-.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;text-align:start;margin-top:6px}
-.t-grid b{display:block;font:600 18px/1.25 "Cormorant Garamond",serif;color:#3a1a12;margin-top:2px}
-.t-grid .label,.t-foot .label{color:#a77a4a;font-size:10px}
-.perf{height:22px;margin:8px -24px;background:radial-gradient(circle at 0 50%,#2a0306 10px,transparent 11px) left/22px 22px no-repeat,radial-gradient(circle at 100% 50%,#2a0306 10px,transparent 11px) right/22px 22px no-repeat,linear-gradient(90deg,transparent 18px,#c9a05a 18px,#c9a05a calc(100% - 18px),transparent 0) center/100% 1px no-repeat;background-image:radial-gradient(circle at 0 50%,#2a0306 10px,transparent 11px),radial-gradient(circle at 100% 50%,#2a0306 10px,transparent 11px),repeating-linear-gradient(90deg,#c9a05a 0 6px,transparent 6px 12px);background-size:22px 22px,22px 22px,calc(100% - 44px) 1px;background-position:left center,right center,center;background-repeat:no-repeat}
-.t-foot{display:flex;justify-content:space-between;align-items:center;text-align:start}
-.t-code{font:500 22px Jost,sans-serif;letter-spacing:.16em;color:#3a1a12;margin:2px 0 0}
-.t-mono{width:60px;height:60px}
-.t-note{margin:0;font-style:italic;color:#6d5048}
-.t-act{display:grid;gap:8px}.t-act .btn,.ticket .btn{margin-top:0}
 .off,.off *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -478,11 +420,8 @@ input[type=text],input[type=number],textarea{border-radius:10px}
           <div class="face back"><div class="bp"><p class="ar" style="font-size:22px;color:#a77a4a;margin:0">بسم الله الرحمن الرحيم</p><p class="serif">« Et parmi Ses signes, Il a créé de vous des épouses pour que vous viviez en tranquillité avec elles. »</p><p class="label">Coran · 30:21</p></div></div></div>
         <div class="leaf"><div class="face front"><div class="bp" id="bkCal"><p class="label" id="bkMonth">Décembre 2026</p><div class="mgrid" id="bkGrid"></div><p class="serif" id="bkDay">Mercredi 23 décembre</p></div></div>
           <div class="face back"><div class="bp"><div class="mono"><span class="script gold">♡</span></div><p class="serif">Une date à garder précieusement</p></div></div></div>
-        <div class="leaf"><div class="face front"><div class="bp"><p class="label">Le grand jour</p><p class="big" id="bkTime">18:00</p><p class="serif" id="bkWhen">Mercredi 23 décembre 2026</p><p class="label" id="bkVenue" style="color:#8c3a46">Ksar Jahan</p><p class="serif" id="bkAddr"></p></div></div>
+        <div class="leaf"><div class="face front"><div class="bp"><p class="label">Le grand jour</p><p class="big" id="bkTime">15:00</p><p class="serif" id="bkWhen">Mercredi 23 décembre 2026</p><p class="label" id="bkVenue" style="color:#8c3a46">Ksar Jahan</p><p class="serif" id="bkAddr"></p></div></div>
           <div class="face back"><div class="bp"><p class="serif">Votre présence sera le plus beau des cadeaux</p></div></div></div>
-        <div class="leaf"><div class="face front"><div class="bp"><p class="label">Gardez la date</p><h3>Notez-le</h3><p class="serif">Ajoutez le mariage à votre agenda</p>
-          <div class="cal-add"><a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Google Agenda</a><button class="btn alt" id="ics" type="button">Apple · Outlook (.ics)</button></div><p class="serif" id="icsNote" aria-live="polite" style="font-size:15px;min-height:1.4em"></p></div></div>
-          <div class="face back"><div class="bp"><div class="mono"><span class="script gold" id="bkInit2">Y</span></div></div></div></div>
       </div>
       <div class="bctl"><button type="button" id="bkPrev" aria-label="Page précédente">‹</button><div class="dots" id="bkDots"></div><button type="button" id="bkNext" aria-label="Page suivante">›</button></div>
     </div>
@@ -545,91 +484,6 @@ input[type=text],input[type=number],textarea{border-radius:10px}
 </section>
 
 
-<section data-bg="2" id="dressSec">
-  <div class="wrap wide">
-    <div class="lace-sep" data-r></div>
-    <p class="label" data-r>Dress code</p>
-    <h2 class="script gold" data-r>La tenue</h2>
-    <p class="dc-title" data-r id="dcTitle">Tenue de soirée</p>
-    <p class="lead" data-r id="dcText"></p>
-    <div class="fabrics" id="fabrics" data-r style="--d:.15s">
-      <figure class="fab satin-f"><div class="sw-art"></div><figcaption><span class="label">Satin</span><em>Fluide et lumineux</em></figcaption></figure>
-      <figure class="fab velvet-f"><div class="sw-art"></div><figcaption><span class="label">Velours</span><em>Profond et chaleureux</em></figcaption></figure>
-      <figure class="fab sequin-f"><canvas class="sw-art" id="seqCv"></canvas><figcaption><span class="label">Sequins</span><em>Une touche d'éclat</em></figcaption></figure>
-      <figure class="fab pearl-f"><svg class="sw-art" id="pearlArt" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><figcaption><span class="label">Perles</span><em>Le détail précieux</em></figcaption></figure>
-    </div>
-    <p class="label" data-r style="margin-top:28px">Notre palette · touchez une couleur</p>
-    <div class="palette" id="palette" role="radiogroup" aria-label="Palette de couleurs" data-r></div>
-    <p class="pal-name" id="palName" aria-live="polite" data-r></p>
-  </div>
-</section>
-
-<section data-bg="1">
-  <div class="wrap" data-r>
-    <div class="card"><div class="lace"></div>
-      <h2 class="script">Quelques souhaits</h2>
-      <svg class="pearls pl-card" data-n="13" data-w="200" data-sag="10" aria-hidden="true"></svg>
-      <div id="wishes"></div>
-      <div class="lace bottom"></div>
-    </div>
-  </div>
-</section>
-
-<section data-bg="4">
-  <div class="wrap" data-r>
-    <div class="flip" id="flip">
-      <div class="card front-f">
-        <div class="lace"></div>
-        <p class="label" style="color:#a77a4a;margin:0">RSVP</p>
-        <h2 class="script">Serez-vous des nôtres ?</h2>
-        <svg class="pearls pl-card" data-n="13" data-w="200" data-sag="10" aria-hidden="true"></svg>
-        <p class="lead" style="color:#6d5048;margin-bottom:8px" id="rsvpBy"></p>
-        <form id="rsvp" novalidate>
-          <div class="fld"><label for="nm">Nom complet</label><input type="text" id="nm" name="full_name" autocomplete="name" maxlength="120" aria-describedby="e-full_name"><p class="err" id="e-full_name"></p></div>
-          <fieldset class="fld"><legend>Votre réponse</legend>
-            <div class="opts" role="radiogroup">
-              <label><input type="radio" name="p" value="yes"> Oui, avec plaisir</label>
-              <label><input type="radio" name="p" value="no"> Malheureusement, je ne pourrai pas venir</label>
-              <label><input type="radio" name="p" value="later"> Je répondrai un peu plus tard</label>
-            </div><p class="err" id="e-attendance"></p></fieldset>
-          <div class="yes-only" id="yesOnly" hidden>
-            <div class="fld"><label for="nb">Nombre de personnes <small>(vous compris)</small></label><input type="number" id="nb" min="1" max="10" value="1" inputmode="numeric"><p class="err" id="e-guests"></p></div>
-            <label class="chk"><input type="checkbox" id="withP"> Je viens accompagné(e)</label>
-            <div class="fld" id="partnerF" hidden><label for="partner">Nom complet de votre accompagnant(e)</label><input type="text" id="partner" maxlength="120" autocomplete="off"><p class="err" id="e-partner_name"></p></div>
-            <div class="fld"><label for="main">Plat principal</label><select id="main"><option value="">Choisissez…</option></select><p class="err" id="e-main_course"></p></div>
-            <div class="fld"><label for="diet">Allergies ou régime alimentaire <small>(facultatif)</small></label><input type="text" id="diet" maxlength="300"><p class="err" id="e-dietary"></p></div>
-            <div class="fld"><label for="drink">Boisson préférée <small>(facultatif)</small></label><select id="drink"><option value="">Pas de préférence</option></select></div>
-            <div class="fld"><label for="song">Une chanson qui vous fera danser <small>(facultatif)</small></label><input type="text" id="song" maxlength="150"><p class="err" id="e-song"></p></div>
-            <fieldset class="fld"><legend>Les moments auxquels vous serez là</legend><div class="chips" id="evChips"></div><p class="err" id="e-events"></p></fieldset>
-          </div>
-          <div class="fld"><label for="msg">Un mot pour la mariée <small>(facultatif)</small></label><textarea id="msg" rows="3" maxlength="1000"></textarea><p class="err" id="e-message"></p></div>
-          <p class="err form-err" id="e-form" role="alert"></p>
-          <button class="btn" id="send" type="submit" style="width:100%"><span class="spin" aria-hidden="true"></span><span class="t">Envoyer ma réponse</span></button>
-        </form>
-        <div class="lace bottom"></div>
-      </div>
-      <div class="card back ticket" aria-live="polite">
-        <div class="t-head"><p class="label" style="color:#a77a4a;margin:0">Carte d'invité</p><span class="badge" id="tBadge"></span></div>
-        <p class="t-name script" id="tName"></p><p class="t-plus" id="tPlus"></p>
-        <div class="t-grid"><div><span class="label">Date</span><b id="tDate"></b></div><div><span class="label">Arrivée</span><b id="tTime"></b></div><div><span class="label">Lieu</span><b id="tVenue"></b></div><div><span class="label">Personnes</span><b id="tGuests"></b></div></div>
-        <div class="perf" aria-hidden="true"></div>
-        <div class="t-foot"><div><span class="label">Code</span><p class="t-code" id="tCode">—</p></div><svg class="t-mono" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#c9a05a" stroke-dasharray="2 3"/><text x="30" y="40" text-anchor="middle" font-family="Great Vibes" font-size="30" fill="#8c3a46" id="tInit">Y</text></svg></div>
-        <p class="t-note" id="doneTxt"></p><div id="doneAct" class="t-act"></div>
-        <button class="btn alt" id="edit" type="button">Modifier ma réponse</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section data-bg="2">
-  <div class="wrap" data-r>
-    <div class="card"><div class="lace"></div>
-      <h2 class="script">Questions</h2>
-      <div id="faq"></div>
-    </div>
-  </div>
-</section>
-
 <section class="end" data-zone="end" data-bg="0">
   <div class="wrap">
     <div class="lace-sep" data-r></div>
@@ -653,29 +507,16 @@ const CONFIG={
   bride:"Yasmine", groom:"",            // ex: groom:"Amine" → « Yasmine & Amine »
   family:"Akoubache", initials:"Y",     // ex: "Y & A"
   /* Date (heure locale + fuseau) */
-  date:"2026-12-23T18:00:00+01:00", timezone:"Africa/Algiers", durationHours:6,
+  date:"2026-12-23T15:00:00+01:00", timezone:"Africa/Algiers", durationHours:9,
   /* Lieu */
   venue:{name:"Ksar Jahan", kind:"Salle des fêtes", address:"", mapsQuery:"Ksar Jahan",
          parking:"", accommodation:"", image:""},   // image: ex "ksar-jahan.jpg" pour remplacer l'illustration
-  /* Programme de la soirée (rsvp:true = l'invité peut le cocher dans le RSVP) */
+  /* Programme de la soirée */
   showEvening:true,
-  events:[{id:"accueil",time:"18:00",name:"Accueil des invités",desc:"Thé, douceurs et retrouvailles",rsvp:true},
-          {id:"entree",time:"19:30",name:"Entrée de la mariée",desc:"Le moment tant attendu",rsvp:false},
-          {id:"diner",time:"21:00",name:"Dîner",desc:"Un repas partagé en famille",rsvp:true},
-          {id:"gateau",time:"22:30",name:"Gâteau & danse",desc:"La fête jusqu'au bout de la nuit",rsvp:false}],
-  /* Dress code */
-  showDressCode:true,
-  dressCode:{title:"Tenue de soirée",text:"Satin, velours, sequins et perles : osez l'élégance d'une soirée rubis.",
-    palette:[{hex:"#8a0d18",name:"Rubis"},{hex:"#4a050c",name:"Bordeaux"},{hex:"#2a0306",name:"Cerise noire"},{hex:"#c9a05a",name:"Or"},{hex:"#efe0c4",name:"Champagne"}]},
-  /* Souhaits & contact */
-  wishes:[["Cadeaux","Votre présence est notre plus beau cadeau."],["Enfants","Les enfants sont les bienvenus pour partager ce moment avec nous."],["Photos","Partagez vos plus beaux clichés avec la mariée après la fête."]],
-  contact:{name:"La famille de la mariée", phone:"", whatsapp:""},   // ex: phone:"+213 550 00 00 00", whatsapp:"213550000000"
-  /* Questions fréquentes */
-  faq:[["Comment se rendre à Ksar Jahan ?","Touchez « Voir l'itinéraire » dans la section Le lieu : l'adresse s'ouvre directement dans Google Maps."],["Jusqu'à quand puis-je répondre ?","Merci de confirmer votre présence avant le 15 décembre, avec le formulaire de réponse."],["Puis-je modifier ma réponse ?","Oui : touchez « Modifier ma réponse » sur votre carte d'invité, puis renvoyez-la."]],
-  /* RSVP */
-  rsvp:{deadline:"2026-12-15T23:59:00+01:00", deadlineLabel:"15 décembre",
-        mainCourses:["Viande","Poulet","Poisson","Végétarien"], drinks:["Jus de fruits","Boissons gazeuses","Eau","Thé ou café"],
-        supabaseUrl:"", supabaseAnonKey:"", weddingSlug:"yasmine-2026"}   // voir README-RSVP.md
+  events:[{id:"accueil",time:"15:00",name:"Accueil des invités",desc:"Thé, douceurs et retrouvailles"},
+          {id:"entree",time:"19:30",name:"Entrée de la mariée",desc:"Le moment tant attendu"},
+          {id:"diner",time:"20:00",name:"Dîner",desc:"Un repas partagé en famille"},
+          {id:"gateau",time:"22:30",name:"Gâteau & danse",desc:"La fête jusqu'au bout de la nuit"}]
 };
 /* ============================================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -687,7 +528,6 @@ const GOLD=["#f6e3a8","#d9b46a","#fff6d0","#e8c27a"],ROSE=["#c0182a","#e0404a","
 /* content */
 const NAMES=CONFIG.groom?`${CONFIG.bride} & ${CONFIG.groom}`:CONFIG.bride;
 const VENUE=CONFIG.venue,MAPS=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE.address?VENUE.name+", "+VENUE.address:VENUE.mapsQuery)}`;
-const WA=(CONFIG.contact.whatsapp||"").replace(/\D/g,"");
 if(CONFIG.groom){$("#cardName").innerHTML=esc(CONFIG.bride)+" &amp; "+esc(CONFIG.groom);$("#names").innerHTML=esc(CONFIG.bride)+'<span class="amp">&amp;</span>'+esc(CONFIG.groom)}
 $("#subline").innerHTML=CONFIG.groom?"vous invitent à célébrer<br>leur mariage":`${esc(CONFIG.family)}<br><span class="inv-l">vous invite à célébrer son mariage</span>`;
 $$("#gateInit,#bkInit,#bkInit2").forEach(e=>e.textContent=CONFIG.initials);$("#bkName").textContent=NAMES;
@@ -695,17 +535,9 @@ $("#maps").href=MAPS;$("#heroVenue").textContent=VENUE.name;$("#vName").textCont
 $("#vKind").textContent=VENUE.kind;$("#vAddr").textContent=VENUE.address;$("#vAddr").hidden=!VENUE.address;
 $("#vInfo").innerHTML=[["Parking",VENUE.parking],["Hébergement",VENUE.accommodation]].filter(x=>x[1]).map(x=>`<li><span class="label">${esc(x[0])}</span><span>${esc(x[1])}</span></li>`).join("");
 if(VENUE.image){const ar=$(".arch");ar.innerHTML=`<img src="${esc(VENUE.image)}" alt="${esc(VENUE.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`}
-$("#rsvpBy").textContent=`Merci de répondre avant le ${CONFIG.rsvp.deadlineLabel}`;
-{const c=CONFIG.contact,tel=(c.phone||"").replace(/[^\d+]/g,"");let h=`<span>${esc(c.name)}</span>`;
-  if(tel)h+=`<a class="clink" href="tel:${esc(tel)}">${esc(c.phone)}</a>`;if(WA)h+=`<a class="clink" href="https://wa.me/${esc(WA)}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>`;
-  $("#wishes").innerHTML=CONFIG.wishes.map(w=>`<div class="wish"><strong>${esc(w[0])}</strong><span>${esc(w[1])}</span></div>`).join("")+`<div class="wish"><strong>Contact</strong>${h}</div>`}
-$("#faq").innerHTML=CONFIG.faq.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
 /* evening timeline */
 if(!CONFIG.showEvening)$("#eveningSec").remove();else $("#tl").insertAdjacentHTML("beforeend",CONFIG.events.map(e=>`<li><time>${esc(e.time)}</time><i class="dot"></i><div><strong>${esc(e.name)}</strong><span>${esc(e.desc)}</span></div></li>`).join(""));
-/* dress code */
-if(!CONFIG.showDressCode)$("#dressSec").remove();else{const dc=CONFIG.dressCode;$("#dcTitle").textContent=dc.title;$("#dcText").textContent=dc.text;
-  $("#palette").innerHTML=dc.palette.map((c,i)=>`<button type="button" role="radio" aria-checked="${i?"false":"true"}" data-i="${i}" style="--c:${esc(c.hex)}"><i></i><span>${esc(c.name)}</span></button>`).join("")}
-$("#bkVenue").textContent=VENUE.name;$("#endNames").textContent=NAMES;$("#bkAddr").textContent=VENUE.address;
+$("#bkTime").textContent=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:CONFIG.timezone}).format(new Date(CONFIG.date));$("#bkVenue").textContent=VENUE.name;$("#endNames").textContent=NAMES;$("#bkAddr").textContent=VENUE.address;
 
 /* ===== pearls ===== */
 const pearlSVG=(n,w,sag)=>{const r=w/(2*n)*.96,h=sag+2*r+2;let o=`<path d="M${r} ${r+1} Q${w/2} ${r+1+sag*2} ${w-r} ${r+1}" fill="none" stroke="#c9b9a2" stroke-width=".7"/>`;
@@ -869,29 +701,6 @@ book.tabIndex=0;book.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.p
     if(k>.3){cur=s0.dir>0?cur+1:cur-1}layout()};
   book.addEventListener("pointerup",end);book.addEventListener("pointercancel",end)}
 addEventListener("resize",layout);layout();
-/* ===== dress code: sequins, pearls, palette ===== */
-if($("#dressSec")){const ds=$("#dressSec"),cv2=$("#seqCv"),c2=cv2.getContext("2d");let seq=[],seqOn=false,tone=CONFIG.dressCode.palette[0].hex;
-  const sz=()=>{const r=cv2.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv2.width=Math.max(1,r.width*d);cv2.height=Math.max(1,r.height*d);c2.setTransform(d,0,0,d,0,0);seq=[];const st=9;for(let y=st/2;y<r.height+st;y+=st*.86)for(let x=(Math.round(y/st)%2)*st/2;x<r.width+st;x+=st)seq.push({x,y,ph:Math.random()*6.3,sp:R(1,3)})};
-  const hex2=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
-  let lastS=0,spr=null,sprTone="";const mkSpr=()=>{spr=document.createElement("canvas");spr.width=spr.height=20;const g2=spr.getContext("2d"),g=g2.createRadialGradient(8,8,0,10,10,9.5);g.addColorStop(0,"rgba(255,250,235,1)");g.addColorStop(.45,tone);g.addColorStop(1,"rgba(0,0,0,.55)");g2.fillStyle=g;g2.beginPath();g2.arc(10,10,9,0,7);g2.fill();sprTone=tone};
-  const dseq=now=>{if(!seqOn)return;if(now-lastS<33){requestAnimationFrame(dseq);return}lastS=now;if(sprTone!==tone)mkSpr();const r=cv2.getBoundingClientRect(),t=now/1000;c2.fillStyle=tone;c2.fillRect(0,0,r.width,r.height);
-    for(const q of seq){const l=.5+.5*Math.sin(t*q.sp+q.ph+q.x*.02);c2.globalAlpha=.35+.65*l*l;c2.drawImage(spr,q.x-4.6,q.y-4.6,9.2,9.2)}c2.globalAlpha=1;
-    requestAnimationFrame(dseq)};
-  new IntersectionObserver(es=>es.forEach(e=>{const was=seqOn;seqOn=e.isIntersecting;if(seqOn&&!was){if(!seq.length)sz();requestAnimationFrame(dseq)}}),{threshold:0}).observe(cv2);addEventListener("resize",()=>{if(seqOn)sz()});
-  {let o="";for(let i=0;i<46;i++){const x=R(10,190),y=R(10,250),r=R(6,15);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#pearlG)" opacity="${R(.85,1).toFixed(2)}"/>`}
-    $("#pearlArt").innerHTML=`<path d="M-10 60 Q100 140 210 40" fill="none" stroke="#c9b9a255" stroke-width="1.2"/>`+o}
-  const pick2=i=>{const c=CONFIG.dressCode.palette[i];tone=c.hex;ds.style.setProperty("--fab",c.hex);$$("#palette button").forEach((b,k)=>b.setAttribute("aria-checked",k===i?"true":"false"));$("#palName").textContent=`${c.name} · ${c.hex.toUpperCase()}`};
-  $("#palette").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pick2(+b.dataset.i);const r=b.querySelector("i").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24,{sp:3,cols:[CONFIG.dressCode.palette[+b.dataset.i].hex,"#f6e3a8"],max:45})});
-  $("#palette").addEventListener("keydown",e=>{const n=CONFIG.dressCode.palette.length,cur=$$("#palette button").findIndex(b=>b.getAttribute("aria-checked")==="true");if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const k=(cur+(e.key==="ArrowRight"?1:n-1))%n;pick2(k);$$("#palette button")[k].focus()}});
-  pick2(0)}
-
-/* ===== add to calendar ===== */
-{const E=new Date(D.getTime()+CONFIG.durationHours*3600e3),fmt=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),title=`Mariage de ${CONFIG.bride} ${CONFIG.family}`;
-  $("#gcal").href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(D)}/${fmt(E)}&location=${encodeURIComponent("Ksar Jahan")}&details=${encodeURIComponent("Invitation au mariage de "+CONFIG.bride)}`;
-  $("#ics").onclick=()=>{const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Invitation//FR","BEGIN:VEVENT",`UID:mariage-${fmt(D)}@invitation`,`DTSTAMP:${fmt(new Date())}`,`DTSTART:${fmt(D)}`,`DTEND:${fmt(E)}`,`SUMMARY:${title}`,"LOCATION:Ksar Jahan","END:VEVENT","END:VCALENDAR"].join("\r\n");
-    try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="mariage-yasmine.ics";document.body.appendChild(a);a.click();a.remove()}catch(_){}
-    $("#icsNote").textContent="Si rien ne s'ouvre, utilisez « Ajouter à Google Agenda »."}}
-
 /* ===== countdown with rolling digits ===== */
 const prev={};let cTimer=0;const tickC=(nowArg)=>{const now=nowArg||new Date();let s=Math.max(0,(D-now)/1000);
   if(s<=0){const over=now-D>CONFIG.durationHours*3600e3;$("#count").innerHTML=over?"<p class='script gold' style='font-size:34px;margin:0'>Merci d'avoir partagé ce jour avec nous</p>":"<p class='script gold' style='font-size:38px;margin:0'>C'est aujourd'hui !</p>";if(over)clearInterval(cTimer);return}
@@ -905,62 +714,6 @@ tickC();cTimer=setInterval(()=>tickC(),1000);window.__tick=tickC;
 addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(Math.random()<.35)add({x:e.clientX,y:e.clientY,vx:R(-.4,.4),vy:R(-.2,.6),g:.02,max:R(25,45),s:R(.6,1.6)});
   for(const t of $$(".tilt")){const r=t.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;t.style.transform=`rotateY(${(Math.max(-.6,Math.min(.6,dx))*14).toFixed(2)}deg) rotateX(${(-Math.max(-.6,Math.min(.6,dy))*10).toFixed(2)}deg)`}});
 addEventListener("pointerdown",e=>{if(opened)burst(e.clientX,e.clientY,14,{sp:3,max:45})});
-
-/* ===== RSVP: validation, Supabase storage, admission card ===== */
-{const RC=CONFIG.rsvp,API=RC.supabaseUrl&&RC.supabaseAnonKey?RC.supabaseUrl.replace(/\/+$/,"")+"/rest/v1/rpc/":null;
-  const KEY="rsvp-"+RC.weddingSlug,EV=CONFIG.events.filter(e=>e.rsvp);
-  $("#main").insertAdjacentHTML("beforeend",RC.mainCourses.map(m=>`<option>${esc(m)}</option>`).join(""));
-  $("#drink").insertAdjacentHTML("beforeend",RC.drinks.map(m=>`<option>${esc(m)}</option>`).join(""));
-  $("#evChips").innerHTML=EV.map(e=>`<label><input type="checkbox" name="ev" value="${esc(e.id)}" checked> ${esc(e.time)} · ${esc(e.name)}</label>`).join("");
-  $("#tInit").textContent=CONFIG.initials.split(/\s|&/)[0]||"Y";
-  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")||{}}catch(_){return {}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}};
-  let st=load(),busy=false;
-  const att=()=>{const r=$("input[name=p]:checked");return r?r.value:""};
-  const sync=()=>{$("#yesOnly").hidden=att()!=="yes";$("#partnerF").hidden=!$("#withP").checked};
-  $$("input[name=p]").forEach(r=>r.addEventListener("change",()=>{sync();clearErr("attendance")}));$("#withP").addEventListener("change",sync);
-  const FIELD={full_name:"#nm",guests:"#nb",partner_name:"#partner",main_course:"#main",dietary:"#diet",song:"#song",message:"#msg",events:"#evChips input",attendance:"input[name=p]"};
-  const clearErr=f=>{$("#e-"+f).textContent="";$$(FIELD[f]||"#x").forEach(el=>el.removeAttribute("aria-invalid"))};
-  const setErr=(f,m)=>{const e=$("#e-"+f)||$("#e-form");e.textContent=m;$$(FIELD[f]||"#x").forEach(el=>el.setAttribute("aria-invalid","true"))};
-  Object.keys(FIELD).forEach(f=>$$(FIELD[f]).forEach(el=>el.addEventListener("input",()=>clearErr(f))));
-  const collect=()=>({full_name:$("#nm").value.trim(),attendance:att(),guests:+$("#nb").value||1,with_partner:$("#withP").checked,partner_name:$("#partner").value.trim(),
-    main_course:$("#main").value,dietary:$("#diet").value.trim(),drink:$("#drink").value,song:$("#song").value.trim(),message:$("#msg").value.trim(),events:$$("#evChips input:checked").map(i=>i.value)});
-  const validate=d=>{const e={};if(d.full_name.length<2)e.full_name="Indiquez votre nom complet.";if(!d.attendance)e.attendance="Choisissez une réponse.";
-    if(d.attendance==="yes"){if(!(d.guests>=1&&d.guests<=10))e.guests="Entre 1 et 10 personnes.";if(d.with_partner&&d.partner_name.length<2)e.partner_name="Indiquez le nom de votre accompagnant(e).";
-      if(!d.main_course)e.main_course="Choisissez votre plat.";if(!d.events.length)e.events="Cochez au moins un moment."}
-    if(d.message.length>1000)e.message="1000 caractères maximum.";return e};
-  const fill=d=>{$("#nm").value=d.full_name||"";const r=$(`input[name=p][value="${d.attendance}"]`);if(r)r.checked=true;$("#nb").value=d.guests||1;$("#withP").checked=!!d.partner_name;$("#partner").value=d.partner_name||"";
-    $("#main").value=d.main_course||"";$("#diet").value=d.dietary||"";$("#drink").value=d.drink||"";$("#song").value=d.song||"";$("#msg").value=d.message||"";
-    if(d.attendance==="yes")$$("#evChips input").forEach(i=>i.checked=(d.events||[]).includes(i.value));sync()};
-  const fmtDate=new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:CONFIG.timezone});
-  const ticket=(d,saved)=>{$("#tName").textContent=d.full_name;$("#tPlus").textContent=d.partner_name?`& ${d.partner_name}`:"";
-    const first=CONFIG.events.find(e=>(d.events||[]).includes(e.id));$("#tDate").textContent=fmtDate.format(D);$("#tTime").textContent=d.attendance==="yes"?(first?first.time:CONFIG.events[0].time):"—";
-    $("#tVenue").textContent=VENUE.name;$("#tGuests").textContent=d.attendance==="yes"?String(d.guests||1):"—";$("#tCode").textContent=d.code||"—";
-    const B=$("#tBadge");B.className="badge "+(saved?d.attendance:"pending");B.textContent=!saved?"À envoyer":d.attendance==="yes"?"Présence confirmée":d.attendance==="no"?"Absence notée":"Réponse en attente";
-    const LBL={yes:"Oui, avec plaisir",no:"Je ne pourrai pas venir",later:"Je répondrai plus tard"};
-    const txt=`Mariage de ${NAMES} — ${fmtDate.format(D)}\nNom : ${d.full_name}${d.partner_name?`\nAccompagnant(e) : ${d.partner_name}`:""}\nRéponse : ${LBL[d.attendance]}${d.attendance==="yes"?`\nPersonnes : ${d.guests}\nPlat : ${d.main_course}${d.dietary?`\nRégime : ${d.dietary}`:""}${d.drink?`\nBoisson : ${d.drink}`:""}${d.song?`\nChanson : ${d.song}`:""}\nMoments : ${(d.events||[]).map(id=>(CONFIG.events.find(e=>e.id===id)||{}).name).join(", ")}`:""}${d.message?`\nMessage : ${d.message}`:""}`;
-    if(saved){$("#doneTxt").textContent=d.attendance==="no"?"Merci de nous avoir prévenus. Vous nous manquerez.":d.attendance==="later"?"Merci ! Revenez confirmer dès que possible.":"Votre réponse est bien enregistrée. Présentez cette carte à l'arrivée.";$("#doneAct").innerHTML=""}
-    else{$("#doneTxt").textContent="Votre réponse n'est pas encore transmise : envoyez-la à la famille pour la confirmer.";
-      $("#doneAct").innerHTML=(WA?`<a class="btn" href="https://wa.me/${esc(WA)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>`:"")+`<button class="btn${WA?" alt":""}" id="copyBtn" type="button">Copier ma réponse</button>`;
-      $("#copyBtn").onclick=()=>{navigator.clipboard.writeText(txt).then(()=>{$("#copyBtn").textContent="Copié ✓"},()=>{$("#copyBtn").textContent="Copie impossible ici"})}}
-    $("#flip").classList.add("flipped")};
-  const rpc=async(fn,body)=>{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
-    try{const r=await fetch(API+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:RC.supabaseAnonKey,Authorization:"Bearer "+RC.supabaseAnonKey},body:JSON.stringify(body),signal:ctl.signal});
-      const j=await r.json().catch(()=>null);if(!r.ok){const m=(j&&j.message)||"error";throw Object.assign(new Error(m),{server:true})}return j}finally{clearTimeout(to)}};
-  $("#rsvp").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;Object.keys(FIELD).concat("form").forEach(clearErr);
-    const d=collect(),errs=validate(d);if(Object.keys(errs).length){Object.entries(errs).forEach(([f,m])=>setErr(f,m));const f=Object.keys(errs)[0];const el=$(FIELD[f]);if(el)el.focus();return}
-    busy=true;const btn=$("#send");btn.classList.add("loading");btn.setAttribute("aria-busy","true");btn.querySelector(".t").textContent="Envoi en cours…";
-    try{if(API){if(!st.token){st.token=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));save(st)}
-        const res=await rpc("submit_rsvp",{p_wedding_slug:RC.weddingSlug,p_payload:d,p_token:st.token});st={token:res.token,data:res,saved:true};save(st);ticket(res,true)}
-      else{st={data:{...d,partner_name:d.with_partner?d.partner_name:""},saved:false};save(st);ticket(st.data,false)}
-      const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top,40,{t:"heart",sp:6,g:.08,cols:ROSE,s:2.2,max:100,up:3});burst(r.left+r.width/2,r.top,80,{sp:7})}
-    catch(err){const m=String(err.message||"");if(m.startsWith("validation:")){const [,f,...rest]=m.split(":");setErr(f,rest.join(":"))}
-      else if(m==="deadline")setErr("form","La date limite de réponse est passée. Contactez la famille de la mariée.");
-      else setErr("form",err.server?"Une erreur est survenue. Réessayez dans un instant.":"Connexion impossible. Vérifiez votre réseau et réessayez.")}
-    finally{busy=false;btn.classList.remove("loading");btn.removeAttribute("aria-busy");btn.querySelector(".t").textContent="Envoyer ma réponse"}});
-  $("#edit").onclick=()=>{if(st.data)fill(st.data);$("#flip").classList.remove("flipped");$("#send .t").textContent="Mettre à jour ma réponse";setTimeout(()=>$("#nm").focus({preventScroll:true}),900)};
-  if(st.data){fill(st.data);ticket(st.data,!!st.saved)}
-  if(API&&st.token){rpc("get_rsvp",{p_token:st.token}).then(res=>{if(res){st={token:res.token,data:res,saved:true};save(st);fill(res);ticket(res,true)}}).catch(()=>{})}
-  window.__rsvp={get state(){return st}}}
 
 /* ===== dance video ===== */
 const vid=$("#couple");
@@ -1018,24 +771,40 @@ $("#discover").onclick=()=>{const h=$("#hero");scrollTo({top:h.offsetTop+h.offse
   $("#skip").onclick=e=>{e.stopPropagation();startMusic();reveal(GW/2,GH/2,900)};
   /* microphone blow detection: calibrated noise floor + broadband (flat) spectrum check */
   $("#mic").onclick=async e=>{e.stopPropagation();const b=$("#mic");if(mic)return;startMusic();
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){b.textContent="Micro non disponible · touchez";return}
-    b.textContent="Autorisez le micro…";
-    try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-      const a2=new (window.AudioContext||window.webkitAudioContext)(),src=a2.createMediaStreamSource(stream),hp=a2.createBiquadFilter(),an=a2.createAnalyser();
+    const say=t=>{b.textContent=t;b.setAttribute("aria-label",t)};
+    const ua=navigator.userAgent||"";
+    if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|Messenger/i.test(ua)){say("Ouvrez dans Chrome ou Safari pour souffler");return}
+    if(!window.isSecureContext){say("Le micro demande une adresse https");return}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say("Micro non disponible · touchez l'écran");return}
+    try{if(navigator.permissions&&navigator.permissions.query){const ps=await navigator.permissions.query({name:"microphone"});if(ps.state==="denied"){say("Micro bloqué · autorisez-le dans les réglages du site");return}}}catch(_){}
+    say("Autorisez le micro…");
+    let stream;
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    catch(err){if(err&&(err.name==="OverconstrainedError"||err.name==="TypeError")){try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){err=e2}}
+      if(!stream){const n=err&&err.name;
+        say(n==="NotAllowedError"||n==="PermissionDeniedError"?"Micro bloqué · autorisez-le dans les réglages du site":n==="NotFoundError"||n==="DevicesNotFoundError"?"Aucun micro trouvé · touchez l'écran":n==="NotReadableError"||n==="TrackStartError"?"Micro occupé par une autre app · touchez l'écran":n==="SecurityError"?"Le micro demande une adresse https":"Micro indisponible · touchez l'écran");
+        console.warn("micro:",n,err&&err.message);return}}
+    try{const AC=window.AudioContext||window.webkitAudioContext,a2=new AC();if(a2.state==="suspended")a2.resume().catch(()=>{});
+      const src=a2.createMediaStreamSource(stream),hp=a2.createBiquadFilter(),an=a2.createAnalyser();
       hp.type="highpass";hp.frequency.value=80;an.fftSize=1024;an.smoothingTimeConstant=.35;src.connect(hp).connect(an);
-      const td=new Float32Array(an.fftSize),fd=new Float32Array(an.frequencyBinCount),bin=a2.sampleRate/an.fftSize,lo=Math.round(150/bin),hi=Math.round(4000/bin);
+      const N=an.fftSize,F=an.frequencyBinCount,hasF=typeof an.getFloatTimeDomainData==="function";
+      const td=hasF?new Float32Array(N):new Uint8Array(N),fd=hasF?new Float32Array(F):new Uint8Array(F),bin=a2.sampleRate/N,lo=Math.round(150/bin),hi=Math.min(F,Math.round(4000/bin));
+      const dbMin=an.minDecibels,dbMax=an.maxDecibels;
       let floor=0,nCal=0,hot=0,alive=true;const t0=performance.now();
       mic={e:0,stop:()=>{alive=false;stream.getTracks().forEach(t=>t.stop());a2.close().catch(()=>{})}};
-      b.textContent="Calibrage…";
-      const chk=()=>{if(!alive)return;an.getFloatTimeDomainData(td);let sum=0;for(const v of td)sum+=v*v;const rms=Math.sqrt(sum/td.length);
+      say("Calibrage…");
+      const chk=()=>{if(!alive)return;let sum=0;
+        if(hasF){an.getFloatTimeDomainData(td);for(const v of td)sum+=v*v}else{an.getByteTimeDomainData(td);for(const v of td){const k=(v-128)/128;sum+=k*k}}
+        const rms=Math.sqrt(sum/N);
         if(performance.now()-t0<700){floor+=rms;nCal++;requestAnimationFrame(chk);return}
-        if(nCal){floor/=nCal;nCal=0;b.textContent="Soufflez maintenant…"}
-        an.getFloatFrequencyData(fd);let lg=0,ar=0,n=0;for(let i=lo;i<hi;i++){const pw=Math.pow(10,fd[i]/10)+1e-12;lg+=Math.log(pw);ar+=pw;n++}
-        const flat=Math.exp(lg/n)/(ar/n),thr=Math.max(.035,Math.min(floor,.02)*3);
+        if(nCal){floor/=nCal;nCal=0;say("Soufflez maintenant…")}
+        if(hasF)an.getFloatFrequencyData(fd);else an.getByteFrequencyData(fd);
+        let lg=0,ar=0,n=0;for(let i=lo;i<hi;i++){const db=hasF?fd[i]:dbMin+fd[i]/255*(dbMax-dbMin);const pw=Math.pow(10,db/10)+1e-12;lg+=Math.log(pw);ar+=pw;n++}
+        const flat=n?Math.exp(lg/n)/(ar/n):0,thr=Math.max(.035,Math.min(floor,.02)*3);
         const blowing=rms>thr&&flat>.18;hot=blowing?Math.min(hot+1,30):Math.max(0,hot-2);
         mic.e=hot>3?Math.min(1,(rms-thr)/(thr*2)+.25):0;mic.flat=flat;mic.rms=rms;mic.thr=thr;
         requestAnimationFrame(chk)};chk()}
-    catch(_){b.textContent="Micro refusé · touchez l'écran";mic=null}};
+    catch(err){try{stream.getTracks().forEach(t=>t.stop())}catch(_){}say("Souffle non pris en charge ici · touchez l'écran");console.warn("analyse audio:",err);mic=null}};
   window.__gate={get state(){return state},get cleared(){return cleared/(CX*CY)},get mic(){return mic}};
 }
 
