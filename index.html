@@ -314,6 +314,21 @@ form label.f small{font-weight:400;color:#8a6a55}
 .vinfo{list-style:none;margin:18px auto 0;padding:0;max-width:340px;text-align:start}
 .vinfo li{display:grid;gap:2px;padding:10px 0;border-top:1px solid #d9b46a33}
 .vinfo li span:last-child{color:#fbf4e6cc;font-style:italic}
+/* ===== à noter ===== */
+.notes2{display:grid;gap:16px;margin-top:10px}
+.note2{position:relative;display:grid;justify-items:center;gap:6px;padding:28px 22px 24px;border-radius:22px;text-align:center;color:#6d5048;
+  background:radial-gradient(45% 30% at 0% 100%,#f3c6c690,transparent 72%),radial-gradient(40% 24% at 100% 0%,#f8e2c4a0,transparent 70%),var(--paper),radial-gradient(110% 80% at 50% 40%,#fffcf6,#fbf1e2 65%,#f3e2c8);
+  box-shadow:0 30px 50px -22px #000a,0 10px 24px #0004,inset 0 0 36px #e6bf9433}
+.note2::before{content:"";position:absolute;inset:9px;border:1px solid #d9b46a80;border-radius:15px;box-shadow:0 0 10px #e8c27a44;pointer-events:none}
+.note2 svg{width:74px;height:74px;filter:drop-shadow(0 0 6px #e8c27a66)}
+.note2 svg .ring,.note2 svg .ico{fill:none;stroke:#b8873c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.note2 svg .ico{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .2s ease-out}
+.note2 svg .bar{fill:none;stroke:#8c3a46;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s 1.6s ease-out}
+.note2.in svg .ico,.note2.in svg .bar{stroke-dashoffset:0}
+.note2 h3{margin:4px 0 0;font:400 clamp(30px,8.5vw,38px)/1.1 "Great Vibes",cursive;color:#8c3a46}
+.note2 .ar{margin:0;font-size:21px;color:#a77a4a;font-style:normal}
+.note2 p{margin:0;font-style:italic;max-width:330px}
+@media(min-width:760px){.notes2{grid-template-columns:1fr 1fr}#notesSec .wrap{max-width:760px}}
 .off,.off *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -484,6 +499,15 @@ form label.f small{font-weight:400;color:#8a6a55}
 </section>
 
 
+<section data-bg="4" id="notesSec">
+  <div class="wrap">
+    <div class="lace-sep" data-r></div>
+    <p class="label" data-r>Avec toute notre gratitude</p>
+    <h2 class="script gold" data-r>À noter</h2>
+    <div class="notes2" id="notes"></div>
+  </div>
+</section>
+
 <section class="end" data-zone="end" data-bg="0">
   <div class="wrap">
     <div class="lace-sep" data-r></div>
@@ -516,7 +540,9 @@ const CONFIG={
   events:[{id:"accueil",time:"14:00",name:"Accueil des invités",desc:"Thé, douceurs et retrouvailles"},
           {id:"entree",time:"16:30",name:"Entrée de la mariée",desc:"Le moment tant attendu"},
           {id:"diner",time:"20:00",name:"Dîner",desc:"Un repas partagé en famille"},
-          {id:"gateau",time:"22:30",name:"Gâteau & danse",desc:"La fête jusqu'au bout de la nuit"}]
+  /* À noter (icon: "kids" ou "photo") */
+  notes:[{icon:"kids",title:"Soirée sans enfants",ar:"حفل بدون أطفال",text:"Afin que chacun profite pleinement de la fête, nous vous remercions de bien vouloir venir sans enfants."},
+         {icon:"photo",title:"Photos et vidéos interdites",ar:"يُمنع التصوير",text:"Par respect pour l'intimité de la mariée et de ses invitées, merci de ne prendre ni photos ni vidéos pendant la fête."}]
 };
 /* ============================================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -538,6 +564,9 @@ if(VENUE.image){const ar=$(".arch");ar.innerHTML=`<img src="${esc(VENUE.image)}"
 /* evening timeline */
 if(!CONFIG.showEvening)$("#eveningSec").remove();else $("#tl").insertAdjacentHTML("beforeend",CONFIG.events.map(e=>`<li><time>${esc(e.time)}</time><i class="dot"></i><div><strong>${esc(e.name)}</strong><span>${esc(e.desc)}</span></div></li>`).join(""));
 $("#bkTime").textContent=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:CONFIG.timezone}).format(new Date(CONFIG.date));$("#bkVenue").textContent=VENUE.name;$("#endNames").textContent=NAMES;$("#bkAddr").textContent=VENUE.address;
+
+const NOTE_ICONS={kids:'<path class="ico" pathLength="1" d="M40 30a5 5 0 1 0 0.1 0M40 37v14M40 41l-8 6M40 41l8 6M40 51l-6 10M40 51l6 10"/>',photo:'<path class="ico" pathLength="1" d="M26 33h7l3-5h8l3 5h7a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2V35a2 2 0 0 1 2-2zM40 37a7 7 0 1 0 0.1 0"/>'};
+if(CONFIG.notes&&CONFIG.notes.length){$("#notes").innerHTML=CONFIG.notes.map((n,i)=>`<div class="note2" data-r style="--d:${(i*.15).toFixed(2)}s"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring" cx="40" cy="40" r="34"/>${NOTE_ICONS[n.icon]||""}<path class="bar" pathLength="1" d="M17 63L63 17"/></svg><h3>${esc(n.title)}</h3>${n.ar?`<p class="ar" lang="ar">${esc(n.ar)}</p>`:""}<p>${esc(n.text)}</p></div>`).join("")}else $("#notesSec").remove();
 
 /* ===== pearls ===== */
 const pearlSVG=(n,w,sag)=>{const r=w/(2*n)*.96,h=sag+2*r+2;let o=`<path d="M${r} ${r+1} Q${w/2} ${r+1+sag*2} ${w-r} ${r+1}" fill="none" stroke="#c9b9a2" stroke-width=".7"/>`;
